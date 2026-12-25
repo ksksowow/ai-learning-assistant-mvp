@@ -4,12 +4,15 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '');
-  const base =
-    env.VITE_BASE_PATH ||
-    (mode === 'production' ? '/ai-learning-assistant-mvp/' : '/');
+  const base = env.VITE_BASE_PATH || '/';
 
   return {
     base,
+    server: {
+      host: '0.0.0.0',
+      port: 3000,
+      allowedHosts: true,
+    },
     plugins: [
       react(),
       VitePWA({
